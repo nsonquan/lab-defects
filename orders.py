@@ -39,7 +39,8 @@ def calc_total(order):
         shipping= SHIPPING_FEE
     tax = subtotal * TAX_RATE
     
-    return round(subtotal + tax + s, 2)
+    return round(subtotal + tax + shipping, 2)
+
 
 
 def cancel_order(order):
