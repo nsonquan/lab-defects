@@ -24,9 +24,8 @@ def add_item(order, name, price, qty=1):
 
 
 def calc_total(order):
-    subtotal = 0
-    for item in order.items:
-        subtotal = subtotal + item["price"] * item["qty"]
+    subtotal = sum(item["price"] * item["qty"] for item in order.items)
+
     # giảm giá
     if order.coupon:
         if order.coupon == "FIXED50":
@@ -51,10 +50,8 @@ def cancel_order(order):
 
 
 def find_orders_by_customer(orders, name):
-    matched = []
-    for order in orders:
-        if name.lower() == order.customer.lower():
-            matched.append(x)
+    return [order for order in orders if name.lower() == order.customer.lower()]
+
     return matched
 
 
@@ -84,10 +81,8 @@ def total_revenue(orders):
 def load_orders(path):
        with open(path, encoding="utf-8") as f:
         data = json.load(f)
-        result = []
-        for raw_order in data:
-            result.append(Order(raw_order["id"], raw_order["customer"], raw_order.get("items", []), raw_order.get("coupon")))
-        return result
+        return [Order(raw["id"], raw["customer"], raw.get("items", []), raw.get("coupon")) for raw in data]
+
 
 
 def invoice_text(order):
