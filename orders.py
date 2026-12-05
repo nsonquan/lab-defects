@@ -78,11 +78,12 @@ def total_revenue(orders):
 
 
 def load_orders(path):
-    data = json.load(open(path, encoding="utf-8"))
-    result = []
-    for d in data:
-        result.append(Order(d["id"], d["customer"], d.get("items", []), d.get("coupon")))
-    return result
+       with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+        result = []
+        for d in data:
+            result.append(Order(d["id"], d["customer"], d.get("items", []), d.get("coupon")))
+        return result
 
 
 def invoice_text(o):
