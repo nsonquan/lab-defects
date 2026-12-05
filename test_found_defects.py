@@ -61,3 +61,6 @@ def test_load_orders_defaults(tmp_path):
     p.write_text(json.dumps([{"id": 1, "customer": "Ann"}]), encoding="utf-8")
     res = load_orders(str(p))
     assert len(res) == 1 and res[0].items == [] and res[0].coupon is None
+def test_invoice_text_characterization():
+    order = Order(1, "Ann", [{"name": "Bút", "price": 100, "qty": 2}], "SAVE10")
+    assert invoice_text(order) == "Đơn hàng #1\nKhách: Ann\nBút x2 = 200\nMã giảm giá: SAVE10\nTổng: 228.0"
