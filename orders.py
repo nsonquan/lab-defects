@@ -7,7 +7,7 @@ RATES = {"SAVE10": 0.1, "SAVE20": 0.2}
 
 
 class Order:
-    def __init__(self, id, customer, items=[], coupon=None):
+   def __init__(self, id, customer, items=None, coupon=None):
         self.id = id
         self.customer = customer
         self.items = items
